@@ -38,7 +38,8 @@ dialog::backdrop{background:rgba(20,2,6,.8)}
 dialog label{display:block;margin-top:8px}
 dialog input{width:100%;margin:6px 0 12px;padding:11px;border-radius:9px;border:1px solid #7f2a3a;background:#1f070d;color:#fff;font:inherit}
 dialog button{padding:10px 20px;margin-top:6px;border:0;border-radius:30px;background:#c3142d;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}
-.num{font-size:22px;font-weight:800;margin:4px 0;white-space:nowrap}
+dialog .num{display:block;width:100%;font-size:21px;font-weight:800;margin:6px 0 4px;padding:12px 6px;border:1px dashed #ff9a9a;border-radius:12px;background:#1f070d;white-space:nowrap}
+#cmsg{font-size:13px;color:#dba0a8;margin-bottom:10px;text-align:center}
 .flake{position:fixed;top:-10px;border-radius:50%;background:#fff;pointer-events:none;z-index:5;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(24px,110vh)}}
 body:not(.winter) .winter-only{display:none}
@@ -82,7 +83,8 @@ body.winter .gap{display:none}
 <dialog id="buyer" aria-labelledby="bname">
   <h3 id="bname"></h3>
   <p>1. Переведіть <b id="bsum"></b> на картку:</p>
-  <div class="num">4874 0700 2139 7235</div>
+  <button type="button" class="num" id="card">4874 0700 2139 7235</button>
+  <p id="cmsg" role="status">Натисніть на номер, щоб скопіювати</p>
   <p>2. Надішліть квитанцію нам у Telegram:</p>
   <p><a href="https://t.me/chapa_pik_p" target="_blank" rel="noopener">@chapa_pik_p</a></p>
   <button type="button" onclick="this.closest('dialog').close()">Закрити</button>
@@ -123,6 +125,18 @@ dialog button:disabled{opacity:.5}
 
 <script>
 const $=i=>document.getElementById(i);
+$('card').onclick=async()=>{
+  const num=$('card').textContent.replace(/\s/g,'');
+  let ok=true;
+  try{await navigator.clipboard.writeText(num);}
+  catch(e){
+    const t=document.createElement('textarea');
+    t.value=num;$('buyer').append(t);t.select();
+    ok=document.execCommand('copy');t.remove();
+  }
+  $('cmsg').textContent=ok?'✓ Номер картки скопійовано':'Не вдалося скопіювати. Виділіть номер вручну.';
+};
+$('buyer').addEventListener('close',()=>$('cmsg').textContent='Натисніть на номер, щоб скопіювати');
 // пароль зберігається як відбиток; справжній захист змін — ключ GitHub
 const PASS_HASH="39c5e429a8e9c5f2b50f6274a785e45781b2006eaedf6e4d04dbe85f99e55ab8";
 let data={winter:true,items:[
