@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NumberChap — віртуальні номери</title>
+<meta name="claude:search" content="Односторінковий сайт магазину NumberChap у червоному стилі із зимовим оформленням. Містить прайс на віртуальні номери за країнами.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#17040a;color:#fff0f0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+a{color:#ff9a9a}
+:focus-visible{outline:2px solid #ff9a9a;outline-offset:3px}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 8px;position:relative;background:radial-gradient(circle at 50% 40%,#8c1024 0,#4a0713 40%,#17040a 72%)}
+.logo{position:relative;font-size:clamp(36px,11.5vw,128px);font-weight:900;line-height:1.3;white-space:nowrap;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.word{background:linear-gradient(110deg,#e3263a 0%,#ff5a66 35%,#fff 48%,#ffc2c2 52%,#ff5a66 65%,#e3263a 100%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.gap{display:inline-block;width:.2em}
+.tree{width:.62em;height:.95em;margin:0 .03em;vertical-align:-.04em}
+#snowcap,#hat{position:absolute;pointer-events:none}
+#snowcap{left:0;top:0}
+.buy{margin-top:18px;font-size:clamp(16px,4.2vw,20px);color:#dba0a8}
+.buy a{display:block;margin-top:12px;padding:12px 26px;border-radius:40px;background:linear-gradient(135deg,#c3142d,#ff4b55);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 30px rgba(255,59,78,.45)}
+.down{position:absolute;bottom:24px;color:#dba0a8;text-decoration:none;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:64px 16px 80px;min-height:100vh}
+h2{text-align:center;font-size:clamp(28px,7vw,40px)}
+table{width:100%;border-collapse:collapse;margin-top:20px;background:#2a0a12;border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:13px 18px;border-bottom:1px solid #5e1a28}
+th{background:#46101c;color:#ff9a9a;font-size:14px}
+th:last-child,td:last-child{text-align:right;white-space:nowrap}
+td:last-child{font-weight:700}
+.row{cursor:pointer}.row:hover{background:#3b0e18}
+.pick{margin-left:10px;padding:5px 12px;border:0;border-radius:20px;background:#c3142d;color:#fff;font:700 13px system-ui,sans-serif;cursor:pointer}
+.order{text-align:center;margin-top:28px;color:#dba0a8}
+dialog{margin:auto;width:min(340px,92vw);max-height:92vh;overflow:auto;padding:22px;border:1px solid #5e1a28;border-radius:16px;background:#2a0a12;color:#fff0f0}
+dialog::backdrop{background:rgba(20,2,6,.8)}
+dialog label{display:block;margin-top:8px}
+dialog input{width:100%;margin:6px 0 12px;padding:11px;border-radius:9px;border:1px solid #7f2a3a;background:#1f070d;color:#fff;font:inherit}
+dialog button{padding:10px 20px;margin-top:6px;border:0;border-radius:30px;background:#c3142d;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}
+.num{font-size:22px;font-weight:800;margin:4px 0;white-space:nowrap}
+.flake{position:fixed;top:-10px;border-radius:50%;background:#fff;pointer-events:none;z-index:5;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(24px,110vh)}}
+body:not(.winter) .winter-only{display:none}
+body.winter .gap{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.flake{display:none}}
+.sw{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0;font-weight:700;cursor:pointer}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;width:64px;height:34px;margin:0;padding:0;border:0;border-radius:34px;background:#5e3a42;position:relative;cursor:pointer;transition:background .25s}
+.sw input::before{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .25s}
+.sw input:checked{background:#e3263a}.sw input:checked::before{transform:translateX(30px)}
+</style>
+</head>
+<body class="winter">
+
+<header class="hero">
+  <h1 class="logo" id="logo" aria-label="NumberChap"><span class="word">Number</span><span class="gap"></span><svg class="tree winter-only" viewBox="0 0 62 95" aria-hidden="true">
+      <rect x="26" y="80" width="10" height="13" fill="#7a4a22"/>
+      <path d="M31 8 48 34H40L55 57H45L61 82H1L17 57H7L22 34H14Z" fill="#1f8a4c"/>
+      <g fill="#ff2338" stroke="#ffd0d0" stroke-width="1"><circle cx="27" cy="27" r="4.5"/><circle cx="39" cy="44" r="4.5"/><circle cx="20" cy="51" r="4.5"/><circle cx="32" cy="63" r="4.5"/><circle cx="47" cy="73" r="4.5"/><circle cx="14" cy="74" r="4.5"/></g>
+      <path d="M31 0 33.5 6 40 6.5 35 10.5 37 17 31 13.5 25 17 27 10.5 22 6.5 28.5 6Z" fill="#ffd54a"/>
+    </svg><span class="word">Cha</span><span class="word" id="p">p</span><span id="base" style="display:inline-block;width:0;height:0"></span>
+    <canvas id="snowcap" class="winter-only" aria-hidden="true"></canvas>
+    <svg id="hat" class="winter-only" viewBox="0 0 100 80" aria-hidden="true">
+      <path d="M14 66C20 30 45 6 66 10C82 14 90 30 92 48L78 44C76 36 74 32 70 30C76 42 80 54 82 66Z" fill="#e0182d"/>
+      <rect x="8" y="60" width="80" height="18" rx="9" fill="#fff"/><circle cx="90" cy="51" r="10" fill="#fff"/>
+    </svg>
+  </h1>
+  <div class="buy">Відгуки
+    <a href="https://t.me/number_chap" target="_blank" rel="noopener">https://t.me/number_chap</a>
+  </div>
+</header>
+
+<main id="services">
+  <h2>Наші товари</h2>
+  <table>
+    <thead><tr><th scope="col">Країна</th><th scope="col">Ціна</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+  <p class="order">Для зв'язку з нами <a href="https://t.me/chapa_pik_p" target="_blank" rel="noopener">@chapa_pik_p</a></p>
+</main>
+
+<dialog id="buyer" aria-labelledby="bname">
+  <h3 id="bname"></h3>
+  <p>1. Переведіть <b id="bsum"></b> на картку:</p>
+  <div class="num">4874 0700 2139 7235</div>
+  <p>2. Надішліть квитанцію нам у Telegram:</p>
+  <p><a href="https://t.me/chapa_pik_p" target="_blank" rel="noopener">@chapa_pik_p</a></p>
+  <button type="button" onclick="this.closest('dialog').close()">Закрити</button>
+</dialog>
+
+<dialog id="login">
+  <form id="lform">
+    <label for="pw">Введіть пароль</label>
+    <input id="pw" type="password" inputmode="numeric" autocomplete="off" required>
+    <p id="lmsg" role="alert"></p>
+    <button id="lbtn">Увійти</button>
+    <button type="button" onclick="this.closest('dialog').close()">Закрити</button>
+  </form>
+</dialog>
+
+<dialog id="admin">
+  <h3>Адмін-панель</h3>
+  <label class="sw">Звичайний <input type="checkbox" role="switch" id="amode" aria-label="Зимовий режим"> ❄ Зимовий</label>
+  <p>Галочка означає «є в наявності».</p>
+  <div id="alist"></div>
+  <button type="button" id="aadd">+ Додати країну</button>
+  <label>Ключ GitHub (вводиться один раз на вашому пристрої)<input id="token" type="password" autocomplete="off"></label>
+  <p id="amsg" role="status"></p>
+  <button type="button" id="asave">Зберегти</button>
+  <button type="button" onclick="this.closest('dialog').close()">Закрити</button>
+</dialog>
+
+<style>
+#admin{width:min(460px,96vw)}
+.item{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+dialog .item input{margin:0}
+dialog .item input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:#e3263a}
+dialog .item input.price{width:84px;flex:none}
+dialog .item button{margin:0;padding:8px 12px;flex:none;background:#4a2028}
+.row.off{cursor:default;opacity:.5}
+dialog button:disabled{opacity:.5}
+</style>
+
+<script>
+const $=i=>document.getElementById(i);
+// пароль зберігається як відбиток; справжній захист змін — ключ GitHub
+const PASS_HASH="39c5e429a8e9c5f2b50f6274a785e45781b2006eaedf6e4d04dbe85f99e55ab8";
+let data={winter:true,items:[
+  {name:"США",price:35,on:true},
+  {name:"Канада",price:35,on:true},
+  {name:"Бангладеш",price:35,on:true},
+  {name:"М'янма",price:35,on:true},
+  {name:"Чилі",price:35,on:true},
+  {name:"Таїланд",price:49,on:true},
+  {name:"Бразилія",price:49,on:true},
+  {name:"Польща",price:75,on:true},
+  {name:"Велика Британія",price:75,on:true},
+  {name:"Казахстан",price:85,on:true},
+  {name:"Філіппіни",price:85,on:true},
+  {name:"Туреччина",price:85,on:true},
+  {name:"Аргентина",price:85,on:true},
+  {name:"Фінляндія",price:95,on:true},
+  {name:"Японія",price:99,on:true},
+  {name:"Іспанія",price:109,on:true},
+  {name:"Франція",price:109,on:true},
+  {name:"Україна",price:129,on:true}
+]};
+const money=p=>String(p).replace('.',',')+' грн';
+const store={
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+};
+const valid=d=>d&&Array.isArray(d.items)&&d.items.every(i=>typeof i.name==='string'&&Number(i.price)>0);
+
+function render(){
+  $('list').textContent='';
+  data.items.forEach(item=>{
+    const row=document.createElement('tr');row.className='row'+(item.on?'':' off');
+    const name=row.insertCell(),cost=row.insertCell();
+    name.textContent=item.name;
+    if(!item.on){cost.textContent='Немає в наявності';}
+    else{
+      cost.textContent=money(item.price)+' ';
+      const btn=document.createElement('button');btn.type='button';btn.className='pick';btn.textContent='Купити';cost.appendChild(btn);
+      row.addEventListener('click',()=>{
+        $('bname').textContent='Вірт номер: '+item.name;
+        $('bsum').textContent=money(item.price);
+        $('buyer').showModal();
+      });
+    }
+    $('list').appendChild(row);
+  });
+  document.body.classList.toggle('winter',data.winter!==false);
+  decorate();
+}
+
+// ---------- вхід: 7 натискань, 5 спроб, пауза 5 хвилин ----------
+let taps=0,last=0,timer;
+$('logo').addEventListener('click',()=>{
+  const now=Date.now();taps=now-last<1500?taps+1:1;last=now;
+  if(taps===7){taps=0;$('pw').value='';$('lmsg').textContent='';$('login').showModal();locked();}
+});
+let fails=Number(store.get('nc_fails'))||0,until=Number(store.get('nc_until'))||0;
+function locked(){
+  clearInterval(timer);
+  const tick=()=>{
+    const left=Math.ceil((until-Date.now())/1000);
+    $('lbtn').disabled=$('pw').disabled=left>0;
+    if(left>0){$('lmsg').textContent='Спроби вичерпано. Повторіть через '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');return;}
+    clearInterval(timer);
+    if(until){until=0;fails=0;store.set('nc_until',0);store.set('nc_fails',0);$('lmsg').textContent='Можна спробувати ще раз.';}
+  };
+  tick();
+  if(until>Date.now())timer=setInterval(tick,1000);
+}
+$('lform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(until>Date.now())return;
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('pw').value));
+  const hex=[...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  $('pw').value='';
+  if(hex===PASS_HASH){fails=0;store.set('nc_fails',0);$('login').close();openAdmin();return;}
+  fails++;store.set('nc_fails',fails);
+  if(fails>=5){until=Date.now()+5*60*1000;store.set('nc_until',until);locked();}
+  else $('lmsg').textContent='Невірний пароль. Залишилось спроб: '+(5-fails);
+});
+
+// ---------- адмін-панель ----------
+function line(item){
+  const div=document.createElement('div');div.className='item';
+  div.innerHTML='<input type="checkbox" aria-label="Є в наявності"><input class="name" aria-label="Країна" maxlength="60"><input class="price" aria-label="Ціна, грн" inputmode="decimal"><button type="button" aria-label="Видалити">✕</button>';
+  const [on,name,price]=div.querySelectorAll('input');
+  on.checked=item.on!==false;name.value=item.name;price.value=String(item.price).replace('.',',');
+  div.querySelector('button').onclick=()=>{if(confirm('Видалити «'+name.value+'»?'))div.remove();};
+  $('alist').appendChild(div);
+}
+function openAdmin(){
+  $('alist').textContent='';data.items.forEach(line);
+  $('amode').checked=data.winter!==false;
+  $('token').value=store.get('nc_token')||'';
+  $('amsg').textContent='';
+  $('admin').showModal();
+}
+$('aadd').onclick=()=>{line({name:'',price:'',on:true});$('alist').lastChild.querySelector('.name').focus();};
+
+function repo(){
+  if(!location.hostname.endsWith('.github.io'))return null;
+  const owner=location.hostname.split('.')[0];
+  const first=location.pathname.split('/').filter(x=>x&&!x.endsWith('.html'))[0];
+  return `https://api.github.com/repos/${owner}/${first||location.hostname}/contents/prices.json`;
+}
+$('asave').onclick=async()=>{
+  const items=[...document.querySelectorAll('#alist .item')].map(div=>{
+    const [on,name,price]=div.querySelectorAll('input');
+    return {name:name.value.trim(),price:Number(price.value.trim().replace(',','.')),on:on.checked};
+  });
+  const say=t=>$('amsg').textContent=t;
+  if(!items.every(i=>i.name&&i.price>0&&isFinite(i.price)))return say('Перевірте: у кожної країни має бути назва та ціна більше 0.');
+  const url=repo(),token=$('token').value.trim();
+  if(!url)return say('Зберігати можна лише на сайті з адресою github.io.');
+  if(!token)return say('Вставте ключ GitHub.');
+  const next={winter:$('amode').checked,items};
+  const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+  $('asave').disabled=true;say('Зберігаємо…');
+  try{
+    const old=await fetch(url,{headers,cache:'no-store'});
+    if(!old.ok&&old.status!==404)throw old.status;
+    const body={message:'Оновлення цін',content:btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(next,null,1))))};
+    if(old.ok)body.sha=(await old.json()).sha;
+    const res=await fetch(url,{method:'PUT',headers,body:JSON.stringify(body)});
+    if(!res.ok)throw res.status;
+    store.set('nc_token',token);data=next;render();
+    say('✓ Збережено. Покупці побачать зміни за кілька хвилин.');
+  }catch(err){
+    say(err===401?'Ключ не підходить або його термін минув.':err===403||err===404?'Ключ не має права змінювати цей репозиторій.':'Не вдалося зберегти. Перевірте інтернет і спробуйте ще раз.');
+  }
+  $('asave').disabled=false;
+};
+
+// сніг лежить на буквах: шукаємо верхній край кожної букви
+function decorate(){
+  if(!document.body.classList.contains('winter'))return;
+  const logo=$('logo'),c=$('snowcap'),box=logo.getBoundingClientRect();
+  const style=getComputedStyle(logo),size=parseFloat(style.fontSize),k=window.devicePixelRatio||1;
+  const w=Math.ceil(box.width),h=Math.ceil(box.height),base=$('base').getBoundingClientRect().top-box.top;
+  c.width=w*k;c.height=h*k;c.style.width=w+'px';c.style.height=h+'px';
+  const g=c.getContext('2d',{willReadFrequently:true});
+  g.font=`900 ${size*k}px ${style.fontFamily}`;g.textBaseline='alphabetic';
+  logo.querySelectorAll('.word').forEach(s=>{
+    const r=s.getBoundingClientRect();
+    g.fillText(s.textContent,(r.left-box.left)*k,base*k,r.width*k);
+  });
+  const data=g.getImageData(0,0,c.width,c.height).data,tops=[];
+  for(let x=0;x<c.width;x++){
+    let y=0;while(y<c.height&&data[(y*c.width+x)*4+3]<128)y++;
+    tops[x]=y<base*k-size*k*.3?y:null;
+  }
+  g.clearRect(0,0,c.width,c.height);g.fillStyle='#fff';
+  const p=$('p').getBoundingClientRect(),from=(p.left-box.left)*k,to=(p.right-box.left)*k;
+  const radius=size*k*.035,step=Math.max(1,Math.round(radius*.45));
+  for(let x=0;x<c.width;x+=step){
+    if(tops[x]===null||(x>=from&&x<=to))continue;
+    const d=Math.round(radius*.6),l=tops[x-d],n=tops[x+d];
+    // на крутих схилах сніг не тримається
+    if((l!=null&&Math.abs(l-tops[x])>d*1.2)&&(n!=null&&Math.abs(n-tops[x])>d*1.2))continue;
+    if((l!=null&&n!=null)&&Math.abs(l-n)>d*2.2)continue;
+    g.beginPath();g.arc(x,tops[x]+radius*.25,radius*(.8+.35*Math.sin(x/(radius*1.7))),0,7);g.fill();
+  }
+  // шапка на букві p
+  const m=g.measureText('p'),top=base-m.actualBoundingBoxAscent/k,hat=$('hat'),hw=size*.62;
+  hat.style.width=hw+'px';hat.style.height=hw*.8+'px';
+  hat.style.left=(p.left-box.left+p.width/2-hw*.5)+'px';
+  hat.style.top=(top-hw*.8+size*.1)+'px';
+}
+
+document.fonts.ready.then(decorate);
+addEventListener('resize',decorate);
+render();
+fetch('prices.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(valid(d)){data=d;render();}}).catch(()=>{});
+
+for(let i=0;i<90;i++){
+  const f=document.createElement('span'),s=2+Math.random()*4;
+  f.className='flake winter-only';f.setAttribute('aria-hidden','true');
+  f.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${.4+Math.random()*.6};animation-duration:${7+Math.random()*10}s;animation-delay:-${Math.random()*17}s`;
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
