@@ -3,92 +3,52 @@
  "items": [
   {
    "name": "США",
-   "price": 35,
+   "price": 65,
    "on": true
   },
   {
    "name": "Канада",
-   "price": 35,
+   "price": 65,
    "on": true
   },
   {
    "name": "Бангладеш",
-   "price": 35,
+   "price": 65,
    "on": true
   },
   {
    "name": "М'янма",
-   "price": 35,
-   "on": true
-  },
-  {
-   "name": "Чилі",
-   "price": 35,
-   "on": true
-  },
-  {
-   "name": "Таїланд",
-   "price": 49,
+   "price": 65,
    "on": true
   },
   {
    "name": "Бразилія",
-   "price": 49,
-   "on": true
-  },
-  {
-   "name": "Польща",
-   "price": 75,
+   "price": 80,
    "on": true
   },
   {
    "name": "Велика Британія",
-   "price": 75,
+   "price": 110,
    "on": true
   },
   {
    "name": "Казахстан",
-   "price": 85,
-   "on": true
-  },
-  {
-   "name": "Філіппіни",
-   "price": 85,
+   "price": 125,
    "on": true
   },
   {
    "name": "Туреччина",
-   "price": 85,
-   "on": true
-  },
-  {
-   "name": "Аргентина",
-   "price": 85,
-   "on": true
-  },
-  {
-   "name": "Фінляндія",
-   "price": 95,
+   "price": 135,
    "on": true
   },
   {
    "name": "Японія",
-   "price": 99,
-   "on": true
-  },
-  {
-   "name": "Іспанія",
-   "price": 109,
+   "price": 150,
    "on": true
   },
   {
    "name": "Франція",
-   "price": 109,
-   "on": true
-  },
-  {
-   "name": "Україна",
-   "price": 129,
+   "price": 170,
    "on": true
   }
  ]
