@@ -49,6 +49,23 @@ body.winter .gap{display:none}
 .sw input{appearance:none;-webkit-appearance:none;flex:none;width:64px;height:34px;margin:0;padding:0;border:0;border-radius:34px;background:#5e3a42;position:relative;cursor:pointer;transition:background .25s}
 .sw input::before{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .25s}
 .sw input:checked{background:#e3263a}.sw input:checked::before{transform:translateX(30px)}
+#open{margin-top:22px;padding:13px 22px;max-width:100%;border:0;border-radius:50px;background:#fff;color:#b30f27;font:900 clamp(16px,4.4vw,19px) system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 0 #ff4b55,0 10px 28px rgba(255,59,78,.6);animation:pulse 1.4s ease-in-out infinite}
+#open:hover{background:#ffe3e6}
+#open:active{animation:none;transform:translateY(4px);box-shadow:0 2px 0 #ff4b55}
+.hint{margin-top:18px;font-size:14px;color:#ffc2c2}
+@keyframes pulse{50%{transform:scale(1.06)}}
+#services{width:min(520px,94vw);max-height:88vh;max-height:88dvh;padding:0}
+#services>*:not(.x){margin-left:14px;margin-right:14px}
+#services h2{margin-top:4px;font-size:26px}
+#services table{width:calc(100% - 28px)}
+#services th,#services td{padding:12px}
+#services .pick{margin-top:0;padding:5px 12px;font-size:13px}
+#services .order{margin-bottom:20px;margin-top:18px}
+#services .x{position:sticky;top:10px;z-index:1;display:block;margin:10px 10px 0 auto;width:38px;height:38px;padding:0;border-radius:50%}
+#services[open]{animation:pop .4s cubic-bezier(.2,.9,.3,1.25)}
+#services[open]::backdrop{animation:fade .4s ease}
+@keyframes pop{from{opacity:0;transform:translateY(60px) scale(.85)}}
+@keyframes fade{from{opacity:0}}
 </style>
 </head>
 <body class="winter">
@@ -66,19 +83,22 @@ body.winter .gap{display:none}
       <rect x="8" y="60" width="80" height="18" rx="9" fill="#fff"/><circle cx="90" cy="51" r="10" fill="#fff"/>
     </svg>
   </h1>
+  <button type="button" id="open" aria-haspopup="dialog">Наші ціни та товари</button>
+  <p class="hint">Натисніть, щоб відкрити прайс</p>
   <div class="buy">Відгуки
     <a href="https://t.me/number_chap" target="_blank" rel="noopener">https://t.me/number_chap</a>
   </div>
 </header>
 
-<main id="services">
-  <h2>Наші товари</h2>
+<dialog id="services" aria-labelledby="stitle">
+  <button type="button" class="x" aria-label="Закрити" onclick="this.closest('dialog').close()">✕</button>
+  <h2 id="stitle">Наші товари</h2>
   <table>
     <thead><tr><th scope="col">Країна</th><th scope="col">Ціна</th></tr></thead>
     <tbody id="list"></tbody>
   </table>
   <p class="order">Для зв'язку з нами <a href="https://t.me/chapa_pik_p" target="_blank" rel="noopener">@chapa_pik_p</a></p>
-</main>
+</dialog>
 
 <dialog id="buyer" aria-labelledby="bname">
   <h3 id="bname"></h3>
@@ -125,6 +145,13 @@ dialog button:disabled{opacity:.5}
 
 <script>
 const $=i=>document.getElementById(i);
+$('open').onclick=()=>$('services').showModal();
+for(const d of [$('services'),$('buyer')]){
+  let out=false;
+  const outside=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};
+  d.addEventListener('pointerdown',e=>out=e.target===d&&outside(e));
+  d.addEventListener('click',e=>{if(out&&e.target===d&&outside(e))d.close();out=false;});
+}
 $('card').onclick=async()=>{
   const num=$('card').textContent.replace(/\s/g,'');
   let ok=true;
